@@ -43,6 +43,7 @@ class Order(models.Model):
     order_status = models.IntegerField(choices=STATUS_CHOICE, default=FIRST_STAGE)
     owner = models.ForeignKey(Customer, on_delete=models.SET_NULL, related_name='orders', null=True)
     delete_status = models.IntegerField(choices=DELETE_CHOICE, default=LIVE)
+    total_amount = models.IntegerField(default=0)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
@@ -55,6 +56,9 @@ class OrderItem(models.Model):
     product = models.ForeignKey(Product, on_delete=models.SET_NULL, null=True)
     quantity = models.PositiveIntegerField(default=1)
     price = models.IntegerField()
+
+    def get_total_price(self):
+        return self.price * self.quantity
 
 
 
