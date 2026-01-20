@@ -289,8 +289,6 @@ def cancel_order(request, pk):
             status=status.HTTP_204_NO_CONTENT
         )
 
-
-
     order.delete()
     return Response(
         {"message": "Order Cancelled successfully."},
